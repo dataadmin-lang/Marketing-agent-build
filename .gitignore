@@ -1,0 +1,48 @@
+# Environment variables (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Credentials and keys
+*.json
+!.mcp.json
+!vercel.json
+!railway.json
+!database/*.json
+!frontend/package.json
+!frontend/package-lock.json
+invictus_sa.json
+credentials*.json
+
+# Deployment configs (track these)
+!Procfile
+!runtime.txt
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs (optional - remove if you want to track them)
+outputs/

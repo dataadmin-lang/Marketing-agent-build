@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "instagram-mcp": {
+      "command": "python3.11",
+      "args": ["/Users/aarnav/invictus marketing team/invictus marketing team 2/tools/instagram-mcp/server.py"],
+      "env": {
+        "INSTAGRAM_USERNAME": "dummydumdum29",
+        "INSTAGRAM_PASSWORD": "12345687"
+      }
+    },
+    "instagram-engagement": {
+      "command": "npx",
+      "args": ["instagram-engagement-mcp"],
+      "env": {
+        "INSTAGRAM_USERNAME": "dummy.acnt12345",
+        "INSTAGRAM_PASSWORD": "brunoisthegoat"
+      }
+    },
+    "linkedin": {
+      "command": "uvx",
+      "args": ["linkedin-scraper-mcp@latest"],
+      "env": {
+        "UV_HTTP_TIMEOUT": "300",
+        "HEADLESS": "false",
+        "LOG_LEVEL": "WARNING",
+        "TIMEOUT": "10000",
+        "USER_DATA_DIR": "~/.linkedin-mcp/profile"
+      }
+    },
+    "exa": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "8f1330c6-b7a6-4c34-8a9a-914ba1c21c3c",
+        "ENABLED_TOOLS": "web_search_exa,web_fetch_exa,company_research_exa,deep_search_exa,people_search_exa,linkedin_search_exa"
+      }
+    }
+  }
+}
