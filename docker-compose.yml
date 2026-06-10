@@ -1,0 +1,37 @@
+services:
+
+  # ── Presenton — self-hosted AI presentation generator ───────────────────────
+  # Generates visually polished PDF presentations from structured slide content.
+  # The backend calls its REST API at http://presenton:80/api/v1/ppt/presentation/generate
+  #
+  # First run: docker compose up presenton
+  # Then set in backend/.env:
+  #   PRESENTON_URL=http://localhost:5000
+  #   PRESENTON_USER=admin
+  #   PRESENTON_PASS=<your chosen password>
+  #
+  presenton:
+    image: ghcr.io/presenton/presenton:latest
+    container_name: invictus_presenton
+    restart: unless-stopped
+    ports:
+      - "5000:80"
+    environment:
+      AUTH_USERNAME: ${PRESENTON_USER:-admin}
+      AUTH_PASSWORD: ${PRESENTON_PASS}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      # Uncomment to enable Google Gemini or OpenAI inside Presenton as well:
+      # GOOGLE_API_KEY: ${GEMINI_API_KEY}
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - presenton_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  presenton_data:
+    driver: local
